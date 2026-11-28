@@ -1,0 +1,63 @@
+{
+  "project_info": {
+    "project_number": "125176991791",
+    "project_id": "noteverse-38ba9",
+    "storage_bucket": "noteverse-38ba9.firebasestorage.app"
+  },
+  "client": [
+    {
+      "client_info": {
+        "mobilesdk_app_id": "1:125176991791:android:f7d483d5ad5348405976da",
+        "android_client_info": {
+          "package_name": "com.example.noteverse"
+        }
+      },
+      "oauth_client": [
+        {
+          "client_id": "125176991791-ii3i2n42plkgt4r9ak0vqqbm5i539ttp.apps.googleusercontent.com",
+          "client_type": 1,
+          "android_info": {
+            "package_name": "com.example.noteverse",
+            "certificate_hash": "fb29fdd3aad3fdc9d95a7fc6ba2f0ca0e63d40c1"
+          }
+        },
+        {
+          "client_id": "125176991791-mnsrekk18iualkporq3bpvneq3dkmpsq.apps.googleusercontent.com",
+          "client_type": 1,
+          "android_info": {
+            "package_name": "com.example.noteverse",
+            "certificate_hash": "7d1621aca3580b96f4733f2dcdb5516d40573b7f"
+          }
+        },
+        {
+          "client_id": "125176991791-nn011orilqc541s9l4kptvsn6ahta6q9.apps.googleusercontent.com",
+          "client_type": 1,
+          "android_info": {
+            "package_name": "com.example.noteverse",
+            "certificate_hash": "62c25c21116af6c74a690a469eb50663fca88997"
+          }
+        },
+        {
+          "client_id": "125176991791-34f5h35ceq0pheh80b1l511j29k2a6c1.apps.googleusercontent.com",
+          "client_type": 3
+        }
+      ],
+      "api_key": [
+        {
+          "current_key": "AIzaSyDHMk0KCwKIxkOu0sfjb2Ph1qvvfdyJp2w"
+        }
+      ],
+      "services": {
+        "appinvite_service": {
+          "other_platform_oauth_client": [
+            {
+              "client_id": "125176991791-34f5h35ceq0pheh80b1l511j29k2a6c1.apps.googleusercontent.com",
+              "client_type": 3
+            }
+          ]
+        }
+      }
+    }
+  ],
+  "configuration_version": "1"
+}

@@ -1,0 +1,1266 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>ClassDeck — Hackathon Pitch Deck (Algonex 1.0) | Team The Boys</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Outfit:wght@300;400;500;600;700;800;900&family=Plus+Jakarta+Sans:wght@400;500;600;700;800&family=Fira+Code:wght@400;500&display=swap" rel="stylesheet">
+  <style>
+    :root {
+      --primary: #2563EB;
+      --primary-dark: #1D4ED8;
+      --primary-light: #EFF6FF;
+      --navy: #0F1E4A;
+      --slate: #64748B;
+      --slate-light: #F8FAFC;
+      --border: #E2E8F0;
+      --emerald: #10B981;
+      --emerald-light: #ECFDF5;
+      --amber: #F59E0B;
+      --red: #EF4444;
+      --bg: #F8F9FD;
+      --card-bg: #FFFFFF;
+      --text: #0F172A;
+    }
+
+    * {
+      box-sizing: border-box;
+      margin: 0;
+      padding: 0;
+      user-select: none;
+    }
+
+    body {
+      font-family: 'Plus Jakarta Sans', sans-serif;
+      background: var(--bg);
+      color: var(--text);
+      overflow: hidden;
+      height: 100vh;
+      width: 100vw;
+      display: flex;
+      flex-direction: column;
+    }
+
+    /* Top presentation status bar */
+    .deck-topbar {
+      height: 48px;
+      background: #FFFFFF;
+      border-bottom: 1px solid var(--border);
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      padding: 0 24px;
+      z-index: 100;
+    }
+
+    .brand-cluster {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+    }
+
+    .brand-badge {
+      background: var(--navy);
+      color: white;
+      font-family: 'Outfit', sans-serif;
+      font-weight: 800;
+      font-size: 13px;
+      padding: 3px 10px;
+      border-radius: 6px;
+      letter-spacing: 0.5px;
+    }
+
+    .event-tag {
+      font-size: 12.5px;
+      font-weight: 600;
+      color: var(--slate);
+    }
+
+    .team-badge {
+      background: var(--primary-light);
+      color: var(--primary);
+      font-weight: 700;
+      font-size: 12px;
+      padding: 3px 10px;
+      border-radius: 12px;
+      border: 1px solid #BFDBFE;
+    }
+
+    .topbar-actions {
+      display: flex;
+      align-items: center;
+      gap: 12px;
+    }
+
+    .action-btn {
+      background: var(--slate-light);
+      border: 1px solid var(--border);
+      padding: 6px 12px;
+      border-radius: 8px;
+      font-size: 12px;
+      font-weight: 600;
+      color: var(--navy);
+      cursor: pointer;
+      transition: all 0.2s;
+    }
+
+    .action-btn:hover {
+      background: #E2E8F0;
+    }
+
+    /* Slides Viewport */
+    .deck-viewport {
+      flex: 1;
+      position: relative;
+      overflow: hidden;
+    }
+
+    .slide {
+      position: absolute;
+      top: 0;
+      left: 0;
+      width: 100%;
+      height: 100%;
+      padding: 36px 64px 80px 64px;
+      display: flex;
+      flex-direction: column;
+      opacity: 0;
+      visibility: hidden;
+      transform: translateX(30px);
+      transition: all 0.35s cubic-bezier(0.16, 1, 0.3, 1);
+      overflow-y: auto;
+    }
+
+    .slide.active {
+      opacity: 1;
+      visibility: visible;
+      transform: translateX(0);
+    }
+
+    /* Slide Headers */
+    .slide-eyebrow {
+      font-family: 'Outfit', sans-serif;
+      font-size: 13px;
+      font-weight: 700;
+      text-transform: uppercase;
+      letter-spacing: 1.5px;
+      color: var(--primary);
+      margin-bottom: 6px;
+    }
+
+    .slide-title {
+      font-family: 'Outfit', sans-serif;
+      font-size: 32px;
+      font-weight: 800;
+      color: var(--navy);
+      line-height: 1.2;
+      margin-bottom: 8px;
+    }
+
+    .slide-subtitle {
+      font-size: 15px;
+      color: var(--slate);
+      margin-bottom: 24px;
+      line-height: 1.5;
+    }
+
+    /* Grids & Cards */
+    .grid-2 {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 24px;
+    }
+
+    .grid-3 {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 20px;
+    }
+
+    .grid-4 {
+      display: grid;
+      grid-template-columns: repeat(4, 1fr);
+      gap: 18px;
+    }
+
+    .card {
+      background: white;
+      border: 1px solid var(--border);
+      border-radius: 16px;
+      padding: 22px;
+      box-shadow: 0 4px 14px rgba(15, 30, 74, 0.04);
+      position: relative;
+    }
+
+    .card.highlight {
+      border-color: #93C5FD;
+      background: linear-gradient(180deg, #FFFFFF 0%, #F8FAFE 100%);
+      box-shadow: 0 8px 24px rgba(37, 99, 235, 0.08);
+    }
+
+    .card-icon {
+      width: 42px;
+      height: 42px;
+      border-radius: 10px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-size: 20px;
+      margin-bottom: 14px;
+      background: var(--primary-light);
+      color: var(--primary);
+    }
+
+    .card-icon.emerald { background: var(--emerald-light); color: var(--emerald); }
+    .card-icon.amber { background: #FEF3C7; color: var(--amber); }
+    .card-icon.red { background: #FEE2E2; color: var(--red); }
+
+    .card-title {
+      font-family: 'Outfit', sans-serif;
+      font-size: 17px;
+      font-weight: 700;
+      color: var(--navy);
+      margin-bottom: 8px;
+    }
+
+    .card-body {
+      font-size: 13.5px;
+      color: var(--slate);
+      line-height: 1.55;
+    }
+
+    /* Key Metrics */
+    .metric-row {
+      display: flex;
+      gap: 20px;
+      margin-top: 18px;
+    }
+
+    .metric-pill {
+      flex: 1;
+      background: white;
+      border: 1px solid var(--border);
+      border-radius: 14px;
+      padding: 16px;
+      text-align: center;
+    }
+
+    .metric-number {
+      font-family: 'Outfit', sans-serif;
+      font-size: 28px;
+      font-weight: 800;
+      color: var(--primary);
+    }
+
+    .metric-label {
+      font-size: 12px;
+      font-weight: 600;
+      color: var(--slate);
+      margin-top: 2px;
+    }
+
+    /* Team Cards */
+    .member-card {
+      background: white;
+      border: 1px solid var(--border);
+      border-radius: 16px;
+      padding: 20px;
+      text-align: center;
+      transition: transform 0.2s;
+    }
+
+    .member-card:hover {
+      transform: translateY(-3px);
+      box-shadow: 0 8px 20px rgba(0,0,0,0.06);
+    }
+
+    .member-avatar {
+      width: 58px;
+      height: 58px;
+      border-radius: 50%;
+      background: var(--primary-light);
+      color: var(--primary);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-family: 'Outfit', sans-serif;
+      font-weight: 800;
+      font-size: 20px;
+      margin: 0 auto 12px auto;
+      border: 2px solid #BFDBFE;
+    }
+
+    .member-name {
+      font-family: 'Outfit', sans-serif;
+      font-weight: 800;
+      font-size: 16.5px;
+      color: var(--navy);
+    }
+
+    .member-role {
+      font-size: 12px;
+      font-weight: 700;
+      color: var(--primary);
+      margin: 3px 0 10px 0;
+    }
+
+    .member-desc {
+      font-size: 12px;
+      color: var(--slate);
+      line-height: 1.45;
+    }
+
+    /* Flow Chart / Comparison Table */
+    .table-container {
+      background: white;
+      border: 1px solid var(--border);
+      border-radius: 16px;
+      overflow: hidden;
+      margin-top: 10px;
+    }
+
+    table {
+      width: 100%;
+      border-collapse: collapse;
+      font-size: 13.5px;
+    }
+
+    th {
+      background: var(--slate-light);
+      text-align: left;
+      padding: 12px 18px;
+      font-family: 'Outfit', sans-serif;
+      font-weight: 700;
+      color: var(--navy);
+      border-bottom: 1px solid var(--border);
+    }
+
+    td {
+      padding: 12px 18px;
+      border-bottom: 1px solid var(--border);
+      color: #334155;
+    }
+
+    tr:last-child td {
+      border-bottom: none;
+    }
+
+    .pill-yes {
+      color: var(--emerald);
+      font-weight: 700;
+      background: var(--emerald-light);
+      padding: 3px 8px;
+      border-radius: 6px;
+      display: inline-block;
+    }
+
+    .pill-no {
+      color: var(--red);
+      font-weight: 600;
+      background: #FEE2E2;
+      padding: 3px 8px;
+      border-radius: 6px;
+      display: inline-block;
+    }
+
+    .pill-partial {
+      color: var(--amber);
+      font-weight: 600;
+      background: #FEF3C7;
+      padding: 3px 8px;
+      border-radius: 6px;
+      display: inline-block;
+    }
+
+    /* Architecture Block Visual */
+    .arch-container {
+      display: flex;
+      gap: 16px;
+      margin-top: 12px;
+    }
+
+    .arch-column {
+      flex: 1;
+      background: white;
+      border: 1px solid var(--border);
+      border-radius: 14px;
+      padding: 16px;
+      display: flex;
+      flex-direction: column;
+      gap: 10px;
+    }
+
+    .arch-header {
+      font-family: 'Outfit', sans-serif;
+      font-size: 13px;
+      font-weight: 800;
+      text-transform: uppercase;
+      letter-spacing: 0.8px;
+      padding-bottom: 6px;
+      border-bottom: 2px solid;
+    }
+
+    .arch-box {
+      background: var(--slate-light);
+      border: 1px solid #CBD5E1;
+      border-radius: 10px;
+      padding: 10px;
+      font-size: 12.5px;
+    }
+
+    .arch-box strong {
+      display: block;
+      color: var(--navy);
+      margin-bottom: 3px;
+    }
+
+    /* Speaker Notes Drawer */
+    .notes-drawer {
+      position: fixed;
+      bottom: 56px;
+      left: 24px;
+      right: 24px;
+      max-height: 180px;
+      background: #0F172A;
+      color: #E2E8F0;
+      border-radius: 14px;
+      padding: 16px 20px;
+      box-shadow: 0 10px 30px rgba(0,0,0,0.25);
+      z-index: 200;
+      display: none;
+      overflow-y: auto;
+      font-size: 13.5px;
+      line-height: 1.55;
+      border: 1px solid #334155;
+    }
+
+    .notes-drawer.open {
+      display: block;
+    }
+
+    .notes-title {
+      font-family: 'Outfit', sans-serif;
+      font-weight: 700;
+      font-size: 12px;
+      color: #38BDF8;
+      text-transform: uppercase;
+      letter-spacing: 1px;
+      margin-bottom: 6px;
+    }
+
+    /* Bottom Control Bar */
+    .deck-controlbar {
+      height: 54px;
+      background: white;
+      border-top: 1px solid var(--border);
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      padding: 0 24px;
+      position: relative;
+    }
+
+    .progress-bar-container {
+      position: absolute;
+      top: 0;
+      left: 0;
+      width: 100%;
+      height: 3px;
+      background: #E2E8F0;
+    }
+
+    .progress-bar {
+      height: 100%;
+      background: var(--primary);
+      width: 8.33%;
+      transition: width 0.3s;
+    }
+
+    .nav-buttons {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+    }
+
+    .nav-btn {
+      width: 38px;
+      height: 38px;
+      border-radius: 50%;
+      background: var(--slate-light);
+      border: 1px solid var(--border);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      cursor: pointer;
+      font-size: 16px;
+      font-weight: bold;
+      color: var(--navy);
+      transition: all 0.2s;
+    }
+
+    .nav-btn:hover {
+      background: var(--primary);
+      color: white;
+      border-color: var(--primary);
+    }
+
+    .slide-counter {
+      font-family: 'Outfit', sans-serif;
+      font-weight: 700;
+      font-size: 14px;
+      color: var(--navy);
+    }
+
+    .key-hints {
+      font-size: 11.5px;
+      color: var(--slate);
+    }
+
+    kbd {
+      background: var(--slate-light);
+      border: 1px solid #CBD5E1;
+      border-radius: 4px;
+      padding: 2px 6px;
+      font-family: 'Fira Code', monospace;
+      font-size: 11px;
+    }
+  </style>
+</head>
+<body>
+
+  <!-- Top Bar -->
+  <header class="deck-topbar">
+    <div class="brand-cluster">
+      <span class="brand-badge">CLASSDECK</span>
+      <span class="event-tag">Algonex 1.0 National Hackathon</span>
+      <span class="team-badge">Team: The Boys</span>
+    </div>
+    <div class="topbar-actions">
+      <button class="action-btn" id="notesToggleBtn" onclick="toggleSpeakerNotes()">🎙️ Speaker Script (S)</button>
+      <button class="action-btn" onclick="toggleFullScreen()">⛶ Fullscreen (F)</button>
+    </div>
+  </header>
+
+  <!-- Viewport -->
+  <main class="deck-viewport">
+
+    <!-- Slide 1: Cover -->
+    <section class="slide active" data-title="Title & Team Introduction">
+      <div class="slide-eyebrow">Algonex 1.0 • National Hackathon Pitch</div>
+      <h1 class="slide-title" style="font-size: 42px; margin-top: 4px;">ClassDeck</h1>
+      <p class="slide-subtitle" style="font-size: 18px; color: var(--primary); font-weight: 700;">The All-in-One Smart Academic & Campus Operating System</p>
+      
+      <div style="margin-bottom: 24px; color: #475569; font-size: 14px; line-height: 1.6; max-width: 800px;">
+        A production-ready Flutter client (35+ screens) backed by a Hybrid Serverless Cloud (Firebase + Supabase + Google Gemini AI) engineered to eliminate WhatsApp academic chaos and connect Students, Teachers, and Administration.
+      </div>
+
+      <div class="grid-4" style="margin-top: 10px;">
+        <div class="member-card">
+          <div class="member-avatar">S</div>
+          <div class="member-name">Satya</div>
+          <div class="member-role">Team Leader & Strategist</div>
+          <div class="member-desc">Problem framing, system design, academic workflows & pitch delivery</div>
+        </div>
+        <div class="member-card">
+          <div class="member-avatar" style="background: #ECFDF5; color: #10B981; border-color: #A7F3D0;">MS</div>
+          <div class="member-name">Mohd Sufiyan</div>
+          <div class="member-role">Full-Stack Mobile Engineer</div>
+          <div class="member-desc">Flutter client architecture, Firebase Auth, Supabase Storage & state design</div>
+        </div>
+        <div class="member-card">
+          <div class="member-avatar" style="background: #FEF3C7; color: #D97706; border-color: #FDE68A;">D</div>
+          <div class="member-name">Devansh</div>
+          <div class="member-role">Backend & AI Specialist</div>
+          <div class="member-desc">Google Gemini multimodal integration, Firestore streams & targeted FCM alerts</div>
+        </div>
+        <div class="member-card">
+          <div class="member-avatar" style="background: #F3E8FF; color: #9333EA; border-color: #E9D5FF;">NK</div>
+          <div class="member-name">Nikhil Kumar</div>
+          <div class="member-role">UI/UX & Performance</div>
+          <div class="member-desc">Syncfusion PDF viewer, 120Hz display optimization, haptics & caching</div>
+        </div>
+      </div>
+    </section>
+
+    <!-- Slide 2: Problem Statement -->
+    <section class="slide" data-title="Ground Reality & Problem Statement">
+      <div class="slide-eyebrow">The Real Problem</div>
+      <h2 class="slide-title">The "WhatsApp University" Chaos in Indian Colleges</h2>
+      <p class="slide-subtitle">90% of Indian higher-education institutions rely on informal WhatsApp groups for academic delivery.</p>
+
+      <div class="grid-2">
+        <div class="card">
+          <div class="card-icon red">📁</div>
+          <div class="card-title">1. Lost Notes & Exam Night Panic</div>
+          <div class="card-body">
+            Crucial unit lecture PDFs get buried under 1,000+ unread WhatsApp messages and good-morning stickers. Students waste hours begging classmates for notes before exams.
+          </div>
+        </div>
+        <div class="card">
+          <div class="card-icon amber">📢</div>
+          <div class="card-title">2. Broken Notice Dissemination</div>
+          <div class="card-body">
+            Teachers struggle to reach specific batches. Important semester-2 assignment notices either spam the entire college group or get completely overlooked by students.
+          </div>
+        </div>
+        <div class="card">
+          <div class="card-icon red">📅</div>
+          <div class="card-title">3. Outdated Timetable Images</div>
+          <div class="card-body">
+            Timetable photos shared in the first week become obsolete after faculty swaps, room changes, and extra classes. Students wander corridors looking for rooms.
+          </div>
+        </div>
+        <div class="card">
+          <div class="card-icon amber">🤖</div>
+          <div class="card-title">4. Generic AI Hallucinations</div>
+          <div class="card-body">
+            Students ask ChatGPT for revision, but it outputs generic international curriculum theories instead of syllabus-grounded facts from their professor's exact lecture notes.
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- Slide 3: Solution -->
+    <section class="slide" data-title="The Solution — ClassDeck">
+      <div class="slide-eyebrow">Product Overview</div>
+      <h2 class="slide-title">The Solution: ClassDeck Smart Campus OS</h2>
+      <p class="slide-subtitle">A unified, role-based platform connecting Students, Faculty, and Admin with zero spam.</p>
+
+      <div class="grid-3">
+        <div class="card highlight">
+          <div class="card-icon">🎓</div>
+          <div class="card-title">Student Workspace</div>
+          <div class="card-body">
+            • Unit 1-5 Lecture Notes & Syllabus<br>
+            • Real-time Daily Timetable with Active Period<br>
+            • Syncfusion PDF Viewer with Offline Cache<br>
+            • Previous Year Questions (PYQs) Vault<br>
+            • In-App Distraction-Free Video Lectures
+          </div>
+        </div>
+
+        <div class="card highlight">
+          <div class="card-icon emerald">👨‍🏫</div>
+          <div class="card-title">Faculty Portal</div>
+          <div class="card-body">
+            • Verified Educator Onboarding with ID Proof<br>
+            • 1-Tap Notes, Assignment & Syllabus Upload<br>
+            • Assignment Manager with Due Dates & Scores<br>
+            • Live Timetable Editor & Classroom Assign<br>
+            • Targeted Notice Push to Course/Semester
+          </div>
+        </div>
+
+        <div class="card highlight">
+          <div class="card-icon amber">🛡️</div>
+          <div class="card-title">Campus Admin Desk</div>
+          <div class="card-body">
+            • Multi-Step Faculty ID Card Verification<br>
+            • Instant Grant / Reject with Reason Notes<br>
+            • Role-Based Access Control (RBAC)<br>
+            • Content Moderation & Audit Logs<br>
+            • Student Feedback Review Pipeline
+          </div>
+        </div>
+      </div>
+
+      <div class="metric-row">
+        <div class="metric-pill">
+          <div class="metric-number">35+</div>
+          <div class="metric-label">Completed Screens</div>
+        </div>
+        <div class="metric-pill">
+          <div class="metric-number">0 ms</div>
+          <div class="metric-label">Offline PDF Load Time</div>
+        </div>
+        <div class="metric-pill">
+          <div class="metric-number">100%</div>
+          <div class="metric-label">Targeted Batch Notifications</div>
+        </div>
+        <div class="metric-pill">
+          <div class="metric-number">$0/mo</div>
+          <div class="metric-label">Free-Tier Infra Cost for 3000 Students</div>
+        </div>
+      </div>
+    </section>
+
+    <!-- Slide 4: Dual Persona & Security -->
+    <section class="slide" data-title="Dual Persona & Verification Pipeline">
+      <div class="slide-eyebrow">Security & RBAC</div>
+      <h2 class="slide-title">Faculty Verification Pipeline</h2>
+      <p class="slide-subtitle">Preventing fake uploads and unauthorized access with institutional credential checks.</p>
+
+      <div class="table-container">
+        <table>
+          <thead>
+            <tr>
+              <th>Step</th>
+              <th>Action</th>
+              <th>Underlying Engine</th>
+              <th>Security Guarantee</th>
+            </tr>
+          </thead>
+          <tbody>
+            <tr>
+              <td><strong>1. Registration</strong></td>
+              <td>Faculty signs up with college email, employee ID & department</td>
+              <td>Firebase Auth + User Document</td>
+              <td>Enforces unique email & institutional identity</td>
+            </tr>
+            <tr>
+              <td><strong>2. ID Proof Upload</strong></td>
+              <td>Faculty uploads physical college ID card (PDF or High-res image)</td>
+              <td>Supabase Storage (`faculty_verification/`)</td>
+              <td>Stored in private bucket layout with sanitized path</td>
+            </tr>
+            <tr>
+              <td><strong>3. Moderation State</strong></td>
+              <td>Account locked in pending state; barred from publishing materials</td>
+              <td>Firestore `faculty_verifications` queue</td>
+              <td>Zero possibility of student impersonation</td>
+            </tr>
+            <tr>
+              <td><strong>4. Admin Review</strong></td>
+              <td>Campus admin reviews ID proof with in-app document viewer</td>
+              <td>Admin Faculty Requests Screen</td>
+              <td>1-click Approve (unlocks Faculty App Shell) or Reject</td>
+            </tr>
+          </tbody>
+        </table>
+      </div>
+
+      <div class="grid-2" style="margin-top: 20px;">
+        <div class="card">
+          <div class="card-title">Student Access Boundary</div>
+          <div class="card-body">
+            Enrolled students are restricted to read-only access for verified faculty notes, personal timetable, and community peer uploads (isolated in moderation queue).
+          </div>
+        </div>
+        <div class="card">
+          <div class="card-title">Firestore Security Rules Enforced</div>
+          <div class="card-body">
+            Direct database write operations to `notes`, `time_table`, and `assignments` strictly check `request.auth.token` and `exists(/faculty_verifications/uid)`.
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- Slide 5: Innovation #1 AI Lab -->
+    <section class="slide" data-title="Innovation #1: Grounded AI Study Lab">
+      <div class="slide-eyebrow">Deep Dive Innovation</div>
+      <h2 class="slide-title">Google Gemini AI Study Desk: Zero Hallucination</h2>
+      <p class="slide-subtitle">Multimodal analysis grounded strictly on professor lecture PDFs rather than random web queries.</p>
+
+      <div class="grid-2">
+        <div class="card">
+          <div class="card-icon">⚡</div>
+          <div class="card-title">How It Works</div>
+          <div class="card-body">
+            1. Student selects any downloaded unit note (e.g. Data Structures Unit 2).<br>
+            2. Gemini Multimodal API extracts clean plain-text bytes up to 12,000 characters.<br>
+            3. Prompt bounding strictly instructs: <em>"Answer ONLY using the provided lecture notes. If not found, say Not found in course notes."</em><br>
+            4. Eliminates the dangerous hallucinations common in generic chatbots.
+          </div>
+        </div>
+
+        <div class="card">
+          <div class="card-icon emerald">🎯</div>
+          <div class="card-title">1-Tap High-Yield Exam Presets</div>
+          <div class="card-body">
+            • <strong>Revision Summary:</strong> 10 crisp bullet points for last-minute exam prep.<br>
+            • <strong>Formula Sheet:</strong> Equations, variable definitions & SI units.<br>
+            • <strong>5 Practice MCQs:</strong> Exam-style questions with answers and rationales.<br>
+            • <strong>Explain Simply:</strong> Step-by-step breakdown with intuitive real-world analogy.<br>
+            • <strong>Key Definitions:</strong> Top 7 technical terms with standard university definitions.
+          </div>
+        </div>
+      </div>
+
+      <div class="card" style="margin-top: 18px; background: #0F172A; color: white;">
+        <div style="font-family: 'Fira Code', monospace; font-size: 13px; color: #38BDF8; margin-bottom: 6px;">
+          // Automatic Model Fallback Cascade for 99.9% Exam Night Uptime
+        </div>
+        <div style="font-family: 'Fira Code', monospace; font-size: 12px; color: #94A3B8;">
+          gemini-2.0-flash → gemini-2.0-flash-lite → gemini-1.5-flash → gemini-1.5-pro → gemini-1.0-pro
+        </div>
+      </div>
+    </section>
+
+    <!-- Slide 6: Innovation #2 Dynamic Timetable & Vault -->
+    <section class="slide" data-title="Innovation #2: Dynamic Timetable & Offline Vault">
+      <div class="slide-eyebrow">Deep Dive Innovation</div>
+      <h2 class="slide-title">Dynamic Timetable & Instant Offline Vault</h2>
+      <p class="slide-subtitle">Solving daily campus navigation and poor connectivity in basement classrooms.</p>
+
+      <div class="grid-2">
+        <div class="card">
+          <div class="card-icon">📅</div>
+          <div class="card-title">Dynamic Timetable Hero Engine</div>
+          <div class="card-body">
+            • <strong>Day & Time Auto-Detection:</strong> Auto-calculates active day (Monday to Saturday) and highlights current lecture.<br>
+            • <strong>Live Faculty Updates:</strong> If a professor swaps a period or changes rooms, student screens update in real time via Firestore streams without app reload.<br>
+            • <strong>Detailed Context:</strong> Shows exact start/end time, subject code, room number, faculty in-charge, and linked PDF schedules.
+          </div>
+        </div>
+
+        <div class="card">
+          <div class="card-icon emerald">⚡</div>
+          <div class="card-title">Offline Document Vault (Syncfusion + Dio)</div>
+          <div class="card-body">
+            • <strong>Syncfusion PDF Viewer:</strong> 60/120 FPS hardware-accelerated page flips, pinch zoom, and bookmark support.<br>
+            • <strong>Smart Local Cache (`FileCacheService`):</strong> Downloaded files are stored in app sandbox. Next time, it opens in 0ms without internet.<br>
+            • <strong>Clean Bucket Layout:</strong> Strict path sanitization avoids URL encoding errors on special characters (spaces, hyphens, slashes).
+          </div>
+        </div>
+      </div>
+
+      <div class="table-container" style="margin-top: 18px;">
+        <table>
+          <thead>
+            <tr>
+              <th>Storage Type</th>
+              <th>Bucket Hierarchy</th>
+              <th>Access Strategy</th>
+            </tr>
+          </thead>
+          <tbody>
+            <tr>
+              <td><strong>Lecture Notes</strong></td>
+              <td>`note-files/{Course}/Semester {N}/{Subject}/unit_{U}_{TS}.pdf`</td>
+              <td>Public CDN with Dio cache</td>
+            </tr>
+            <tr>
+              <td><strong>Assignments</strong></td>
+              <td>`note-files/assignments/{Course}/Semester {N}/{Subject}/{TS}_{File}`</td>
+              <td>Linked to deadline timestamp</td>
+            </tr>
+            <tr>
+              <td><strong>Faculty Proofs</strong></td>
+              <td>`note-files/faculty_verification/{UID}/doc/{File}`</td>
+              <td>Admin-only inspection</td>
+            </tr>
+          </tbody>
+        </table>
+      </div>
+    </section>
+
+    <!-- Slide 7: Technical Architecture -->
+    <section class="slide" data-title="System Architecture & Hybrid Cloud Strategy">
+      <div class="slide-eyebrow">System Architecture</div>
+      <h2 class="slide-title">Hybrid Serverless Architecture</h2>
+      <p class="slide-subtitle">Combining the best of Firebase real-time sync with Supabase high-throughput storage.</p>
+
+      <div class="arch-container">
+        <div class="arch-column" style="border-top: 3px solid var(--primary);">
+          <div class="arch-header" style="color: var(--primary); border-color: var(--primary);">1. Client Layer (Flutter)</div>
+          <div class="arch-box">
+            <strong>Cross-Platform UI</strong>
+            Dart SDK 3.11+, Outfit Google Fonts, Material 3 with adaptive light/dark mode.
+          </div>
+          <div class="arch-box">
+            <strong>State Management</strong>
+            Provider with UserProvider, ThemeProvider, and FacultyPrefsProvider.
+          </div>
+          <div class="arch-box">
+            <strong>Local Storage & Cache</strong>
+            Dio download manager + Path Provider sandbox file cache.
+          </div>
+        </div>
+
+        <div class="arch-column" style="border-top: 3px solid #F59E0B;">
+          <div class="arch-header" style="color: #D97706; border-color: #F59E0B;">2. Firebase Cloud</div>
+          <div class="arch-box">
+            <strong>Firebase Authentication</strong>
+            Google OAuth + Email/Password with session persistence.
+          </div>
+          <div class="arch-box">
+            <strong>Cloud Firestore</strong>
+            NoSQL collections for users, subjects, timetable, notices & notifications.
+          </div>
+          <div class="arch-box">
+            <strong>Cloud Messaging (FCM)</strong>
+            Topic-based sub-second push delivery (`course_bca_sem_2`).
+          </div>
+        </div>
+
+        <div class="arch-column" style="border-top: 3px solid #10B981;">
+          <div class="arch-header" style="color: #10B981; border-color: #10B981;">3. Supabase & Gemini AI</div>
+          <div class="arch-box">
+            <strong>Supabase Storage</strong>
+            Zero egress cost, high-speed public CDN delivery for large PDF files.
+          </div>
+          <div class="arch-box">
+            <strong>Google Gemini 2.0 Flash</strong>
+            Multimodal PDF byte reading, contextual grounding & chat reasoning.
+          </div>
+          <div class="arch-box">
+            <strong>Background Workers</strong>
+            AssignmentCleanupService for automated garbage file purging.
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- Slide 8: Engineering Highlights -->
+    <section class="slide" data-title="Engineering Highlights & Optimizations">
+      <div class="slide-eyebrow">Production Quality</div>
+      <h2 class="slide-title">Engineering Innovations Under the Hood</h2>
+      <p class="slide-subtitle">Details that separate a toy project from a production-grade campus system.</p>
+
+      <div class="grid-2">
+        <div class="card">
+          <div class="card-title">1. Self-Healing Storage (`AssignmentCleanupService`)</div>
+          <div class="card-body">
+            Expired assignments waste college server storage. ClassDeck silently runs an asynchronous cleanup on app launch: scans passed deadlines, purges orphaned PDFs from Supabase Storage, and deletes Firestore docs.
+          </div>
+        </div>
+
+        <div class="card">
+          <div class="card-title">2. 120Hz Ultra-Smooth Display Engine</div>
+          <div class="card-body">
+            Integrates `DisplayModeHelper` to lock 90Hz/120Hz refresh rates on high-end Android phones, paired with `ClassDeckSmoothScrollBehavior` (bouncing scroll physics) to prevent PDF stutter.
+          </div>
+        </div>
+
+        <div class="card">
+          <div class="card-title">3. Targeted Notification Dispatcher</div>
+          <div class="card-body">
+            When a teacher creates an alert, `NotificationDispatchService` queries only enrolled students of that course & semester, writes unread bell records in Firestore batches, and triggers FCM topic broadcast.
+          </div>
+        </div>
+
+        <div class="card">
+          <div class="card-title">4. Secret 7-Tap Developer Sandbox</div>
+          <div class="card-body">
+            7 rapid taps on the home header opens a hidden Dev Menu (`developer_menu_screen.dart`) allowing mentors and testers to seed demo data, switch roles on the fly, and inspect moderation queues.
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- Slide 9: Demo Plan -->
+    <section class="slide" data-title="Live Product Demo Walkthrough">
+      <div class="slide-eyebrow">Working Prototype</div>
+      <h2 class="slide-title">Live Product Demo Walkthrough</h2>
+      <p class="slide-subtitle">We will demonstrate 4 end-to-end workflows live in front of the mentors.</p>
+
+      <div class="grid-4">
+        <div class="card highlight">
+          <div class="card-icon">1</div>
+          <div class="card-title">Student Flow</div>
+          <div class="card-body">
+            • View dynamic timetable<br>
+            • Open Unit 2 Notes in Syncfusion viewer<br>
+            • Toggle flight mode & verify instant offline caching
+          </div>
+        </div>
+
+        <div class="card highlight">
+          <div class="card-icon">2</div>
+          <div class="card-title">AI Study Lab</div>
+          <div class="card-body">
+            • Select active cached note<br>
+            • Click 1-tap "Formula Sheet"<br>
+            • Ask syllabus doubt & demonstrate zero-hallucination constraint
+          </div>
+        </div>
+
+        <div class="card highlight">
+          <div class="card-icon">3</div>
+          <div class="card-title">Faculty Broadcast</div>
+          <div class="card-body">
+            • Upload new assignment with 7-day deadline<br>
+            • Post notice to BCA Sem 2<br>
+            • Verify instant notification sound on student device
+          </div>
+        </div>
+
+        <div class="card highlight">
+          <div class="card-icon">4</div>
+          <div class="card-title">Admin Approval</div>
+          <div class="card-body">
+            • Review incoming faculty ID card photo<br>
+            • Approve request with haptic confirmation<br>
+            • Instant unlock of faculty dashboard
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- Slide 10: Feasibility & Comparison -->
+    <section class="slide" data-title="Feasibility & Competitive Advantage">
+      <div class="slide-eyebrow">Feasibility & Impact</div>
+      <h2 class="slide-title">Competitive Matrix & Campus Economics</h2>
+      <p class="slide-subtitle">Why ClassDeck outperforms WhatsApp and existing campus ERPs.</p>
+
+      <div class="table-container">
+        <table>
+          <thead>
+            <tr>
+              <th>Feature</th>
+              <th>WhatsApp Groups</th>
+              <th>Google Classroom</th>
+              <th>Legacy ERP Portal</th>
+              <th>ClassDeck</th>
+            </tr>
+          </thead>
+          <tbody>
+            <tr>
+              <td><strong>Real-Time Dynamic Timetable</strong></td>
+              <td><span class="pill-no">Static JPG</span></td>
+              <td><span class="pill-no">No</span></td>
+              <td><span class="pill-partial">Clunky / Laggy</span></td>
+              <td><span class="pill-yes">Auto-Day + Active Period</span></td>
+            </tr>
+            <tr>
+              <td><strong>Grounded Syllabus AI</strong></td>
+              <td><span class="pill-no">No</span></td>
+              <td><span class="pill-no">No</span></td>
+              <td><span class="pill-no">No</span></td>
+              <td><span class="pill-yes">Gemini Multimodal on Notes</span></td>
+            </tr>
+            <tr>
+              <td><strong>Unit-Wise Notes Vault</strong></td>
+              <td><span class="pill-no">Buried in chat</span></td>
+              <td><span class="pill-partial">Messy stream</span></td>
+              <td><span class="pill-partial">Hard to navigate</span></td>
+              <td><span class="pill-yes">Organized Units 1 to 5</span></td>
+            </tr>
+            <tr>
+              <td><strong>Targeted Push Alerts</strong></td>
+              <td><span class="pill-partial">Spams everyone</span></td>
+              <td><span class="pill-partial">Email clutter</span></td>
+              <td><span class="pill-no">Slow SMS</span></td>
+              <td><span class="pill-yes">FCM Course & Sem Topics</span></td>
+            </tr>
+            <tr>
+              <td><strong>Automated Storage Purge</strong></td>
+              <td><span class="pill-no">Never</span></td>
+              <td><span class="pill-no">Fills Drive</span></td>
+              <td><span class="pill-no">Manual</span></td>
+              <td><span class="pill-yes">Self-Healing Deadline Purge</span></td>
+            </tr>
+          </tbody>
+        </table>
+      </div>
+
+      <div style="margin-top: 18px; background: white; border: 1px solid var(--border); border-radius: 14px; padding: 14px 20px; display: flex; align-items: center; justify-content: space-between;">
+        <span style="font-weight: 700; color: var(--navy); font-size: 14px;">Campus Deployment Viability:</span>
+        <span style="color: var(--slate); font-size: 13.5px;">Configured for SDGI Global University (BCA, MCA, B.Tech) • Ready to deploy in any college in 15 minutes.</span>
+      </div>
+    </section>
+
+    <!-- Slide 11: Future Roadmap -->
+    <section class="slide" data-title="Future Roadmap">
+      <div class="slide-eyebrow">Vision & Expansion</div>
+      <h2 class="slide-title">Product Roadmap (Post-Hackathon)</h2>
+      <p class="slide-subtitle">Scaling from a single campus tool to an enterprise university operating system.</p>
+
+      <div class="grid-3">
+        <div class="card">
+          <div style="font-family: 'Outfit', sans-serif; font-size: 12px; font-weight: 800; color: var(--primary); text-transform: uppercase; margin-bottom: 8px;">Phase 1 • Current Status</div>
+          <div class="card-title">Production Core</div>
+          <div class="card-body">
+            • Dual persona client (35+ screens)<br>
+            • Firebase + Supabase hybrid cloud<br>
+            • Gemini AI multimodal study lab<br>
+            • Syncfusion PDF offline cache<br>
+            • Targeted FCM alert pipeline
+          </div>
+        </div>
+
+        <div class="card highlight">
+          <div style="font-family: 'Outfit', sans-serif; font-size: 12px; font-weight: 800; color: var(--emerald); text-transform: uppercase; margin-bottom: 8px;">Phase 2 • Next 60 Days</div>
+          <div class="card-title">Offline & Attendance</div>
+          <div class="card-body">
+            • Full local SQLite database sync<br>
+            • BLE (Bluetooth Low Energy) proximity roll-call attendance<br>
+            • Audio lecture recorder & summarizer<br>
+            • Student peer discussion forums
+          </div>
+        </div>
+
+        <div class="card">
+          <div style="font-family: 'Outfit', sans-serif; font-size: 12px; font-weight: 800; color: #9333EA; text-transform: uppercase; margin-bottom: 8px;">Phase 3 • Next 180 Days</div>
+          <div class="card-title">Campus Intelligence</div>
+          <div class="card-body">
+            • Automated grading of handwritten tests via Gemini Vision API<br>
+            • Campus placement & internship portal<br>
+            • Multi-tenant university white-labeling<br>
+            • ERP API connectors (SAP / Moodle)
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- Slide 12: Q&A Defense -->
+    <section class="slide" data-title="Q&A Defense & Thank You">
+      <div class="slide-eyebrow">Conclusion</div>
+      <h2 class="slide-title">Thank You! We Are Ready for Q&A</h2>
+      <p class="slide-subtitle">Team The Boys • Algonex 1.0 National Hackathon</p>
+
+      <div class="grid-2">
+        <div class="card">
+          <div class="card-title">Q: "Why not just use Google Classroom?"</div>
+          <div class="card-body">
+            <strong>Defense:</strong> Classroom is purely an assignment submission inbox. It lacks organized unit-1-5 notes vaults, dynamic daily timetables, PYQ archives, and grounded AI study labs. ClassDeck is an academic operating system, not just a homework drop-box.
+          </div>
+        </div>
+
+        <div class="card">
+          <div class="card-title">Q: "What if Gemini AI gives students wrong answers?"</div>
+          <div class="card-body">
+            <strong>Defense:</strong> We enforced strict multimodal context injection. The model only reads the provided PDF bytes. If a concept is missing from the lecture notes, it explicitly outputs: <em>"Not found in course notes"</em>, preventing exam-time misconceptions.
+          </div>
+        </div>
+
+        <div class="card">
+          <div class="card-title">Q: "How do you handle storage costs with thousands of PDFs?"</div>
+          <div class="card-body">
+            <strong>Defense:</strong> We implemented the <code>AssignmentCleanupService</code> that automatically purges expired assignments from Supabase Storage and Firestore, while Supabase's generous 1GB+ free-tier easily supports thousands of active students at $0 monthly cost.
+          </div>
+        </div>
+
+        <div class="card">
+          <div class="card-title">Q: "How will you prevent fake teachers from uploading spam?"</div>
+          <div class="card-body">
+            <strong>Defense:</strong> Faculty sign-up creates a locked pending profile. Only approved educators verified against their physical ID card by the campus administrator can publish notes or send notices.
+          </div>
+        </div>
+      </div>
+    </section>
+
+  </main>
+
+  <!-- Speaker Notes Drawer -->
+  <div class="notes-drawer" id="notesDrawer">
+    <div class="notes-title">🎙️ Speaker Script (Hinglish / English)</div>
+    <div id="notesContent">Script loading...</div>
+  </div>
+
+  <!-- Bottom Control Bar -->
+  <footer class="deck-controlbar">
+    <div class="progress-bar-container">
+      <div class="progress-bar" id="progressBar"></div>
+    </div>
+
+    <div class="slide-counter">
+      Slide <span id="currentSlideNum">1</span> / <span id="totalSlideNum">12</span>: <span id="currentSlideName" style="color: var(--primary);">Title</span>
+    </div>
+
+    <div class="key-hints">
+      Use <kbd>←</kbd> <kbd>→</kbd> or click buttons to navigate • Press <kbd>S</kbd> for Speaker Script
+    </div>
+
+    <div class="nav-buttons">
+      <button class="nav-btn" onclick="prevSlide()" title="Previous Slide (Left Arrow)">‹</button>
+      <button class="nav-btn" onclick="nextSlide()" title="Next Slide (Right Arrow)">›</button>
+    </div>
+  </footer>
+
+  <script>
+    const slides = document.querySelectorAll('.slide');
+    const totalSlides = slides.length;
+    let currentIndex = 0;
+
+    const speakerScripts = [
+      // Slide 1
+      `<strong>Speaker: Satya (Team Leader)</strong><br>"Respected mentors and judges, a very good morning. Humari team ka naam hai <strong>The Boys</strong>, aur main hoon <strong>Satya</strong>, Team Leader. Mere saath hain <strong>Mohd Sufiyan</strong>, <strong>Devansh</strong>, aur <strong>Nikhil Kumar</strong>. Aaj hum aapke saamne introduce kar rahe hain <strong>ClassDeck</strong> — The Smart Academic & Campus Operating System."`,
+
+      // Slide 2
+      `<strong>Speaker: Satya</strong><br>"Judges, ground reality ye hai ki 90% Indian colleges me academic communication WhatsApp par chalta hai. Aur WhatsApp par notes dhoondhna kisi nightmare se kam nahi hai — exam se 2 din pehle 1000 messages me important PDF kho jati hai, outdated timetable se students galat class me ghoomte hain, aur teachers specific batch tak apna notice nahi pahuncha paate. Isi chaos ko khatam karne ke liye humne ClassDeck banaya hai."`,
+
+      // Slide 3
+      `<strong>Speaker: Mohd Sufiyan (Lead Dev)</strong><br>"Main hoon Sufiyan. ClassDeck koi simple idea ya Figma design nahi hai, ye ek fully working Flutter app hai with 35+ screens. Isme humne 3 dedicated personas diye hain: Student ke liye Unit 1-5 notes aur offline PDF cache; Faculty ke liye 1-tap upload aur notice broadcast; aur Admin ke liye verification dashboard. Sabse badi baat — iska pura infrastructure $0 per month free-tier par chal sakta hai."`,
+
+      // Slide 4
+      `<strong>Speaker: Mohd Sufiyan</strong><br>"Academic apps me sabse bada risk hota hai fake teachers ka. Isliye humne <strong>Multi-Step Verification Pipeline</strong> banaya hai. Jab koi teacher register karta hai, unhe apna physical college ID card upload karna padta hai jo secure Supabase bucket me jata hai. Jab tak college Admin physically ID inspect karke approve nahi karta, account locked rehta hai. Isse security 100% airtight ho jati hai."`,
+
+      // Slide 5
+      `<strong>Speaker: Devansh (AI & Backend)</strong><br>"Main hoon Devansh. Hamari sabse badi technical innovation hai <strong>AI Study Lab</strong>. ChatGPT internet ka generic answer deta hai, lekin humne Google Gemini 2.0 Flash ko directly professor ke uploaded PDF notes par ground kiya hai. Model strictly bolta hai 'Not found in course notes' agar concept notes me na ho — yani ZERO hallucination. Sath hi 1-tap me revision summary aur 5 practice MCQs generate ho jate hain."`,
+
+      // Slide 6
+      `<strong>Speaker: Devansh & Nikhil</strong><br>"Dusra innovation hai humara <strong>Dynamic Timetable Engine</strong>. Ye automatically detect karta hai ki aaj kaunsa din hai, aur agla lecture kiska aur kis room me hai. Agar teacher room change karta hai to Firestore streams se student ke phone par instant update hota hai. Aur basement classrooms jahan network nahi hota, wahan Syncfusion viewer aur local caching se PDF 0 milliseconds me open hota hai."`,
+
+      // Slide 7
+      `<strong>Speaker: Mohd Sufiyan</strong><br>"Architecture me humne <strong>Hybrid Cloud Strategy</strong> use ki hai. Real-time data jaise Timetable aur notifications ke liye Firebase Firestore hai, jabki heavy PDF files ke liye Supabase Storage use kiya hai. Isse Firebase ke expensive bandwidth charges bachte hain aur students ko instant download speeds milti hain."`,
+
+      // Slide 8
+      `<strong>Speaker: Nikhil Kumar (UI/UX)</strong><br>"Production engineering par humne khas dhyan diya hai. Humne <strong>AssignmentCleanupService</strong> banayi hai jo dead assignments ke PDF ko Supabase se auto-purge karti hai taaki storage waste na ho. Sath hi <code>DisplayModeHelper</code> se app 120Hz display par lock rehta hai jisse PDF scrolling aur UI buttery-smooth chalti hai."`,
+
+      // Slide 9
+      `<strong>Speaker: Satya & Sufiyan</strong><br>"Ab hum aapko live system ka demo dikhayenge: 1) Student ka dynamic timetable aur offline PDF cache, 2) Gemini AI ka instant formula sheet generation, 3) Faculty ka targeted batch notice, aur 4) Admin ka live verification flow."`,
+
+      // Slide 10
+      `<strong>Speaker: Satya</strong><br>"Feasibility ki baat karein to humne ise <strong>SDGI Global University</strong> ke actual curriculum (BCA, MCA, B.Tech) ke hisaab se seed kiya hai. WhatsApp ya legacy ERPs ke mukable ClassDeck me dynamic timetable, grounded AI, aur automatic storage cleanup jaise clear competitive advantages hain."`,
+
+      // Slide 11
+      `<strong>Speaker: Satya</strong><br>"Humara roadmap realistic hai: Phase 2 me agle 60 dino me hum Bluetooth Low Energy proximity attendance aur local SQLite offline sync layenge. Aur Phase 3 me Gemini Vision API se handwritten test papers ka automated evaluation add karenge."`,
+
+      // Slide 12
+      `<strong>Speaker: Satya (Closing)</strong><br>"Judges, ClassDeck students aur teachers ke daily academic struggle ko completely solve karta hai. Thank you so much! Ab hum aapke technical aur product questions ke liye ready hain."`
+    ];
+
+    function updateDeck() {
+      slides.forEach((slide, idx) => {
+        slide.classList.toggle('active', idx === currentIndex);
+      });
+      document.getElementById('currentSlideNum').innerText = currentIndex + 1;
+      document.getElementById('totalSlideNum').innerText = totalSlides;
+      document.getElementById('currentSlideName').innerText = slides[currentIndex].getAttribute('data-title') || '';
+      document.getElementById('progressBar').style.width = ((currentIndex + 1) / totalSlides * 100) + '%';
+      
+      document.getElementById('notesContent').innerHTML = speakerScripts[currentIndex] || 'No notes for this slide.';
+    }
+
+    function nextSlide() {
+      if (currentIndex < totalSlides - 1) {
+        currentIndex++;
+        updateDeck();
+      }
+    }
+
+    function prevSlide() {
+      if (currentIndex > 0) {
+        currentIndex--;
+        updateDeck();
+      }
+    }
+
+    function toggleSpeakerNotes() {
+      const drawer = document.getElementById('notesDrawer');
+      drawer.classList.toggle('open');
+      const btn = document.getElementById('notesToggleBtn');
+      btn.innerText = drawer.classList.contains('open') ? '❌ Close Script (S)' : '🎙️ Speaker Script (S)';
+    }
+
+    function toggleFullScreen() {
+      if (!document.fullscreenElement) {
+        document.documentElement.requestFullscreen().catch(() => {});
+      } else {
+        if (document.exitFullscreen) {
+          document.exitFullscreen();
+        }
+      }
+    }
+
+    document.addEventListener('keydown', (e) => {
+      if (e.key === 'ArrowRight' || e.key === ' ' || e.key === 'PageDown') {
+        e.preventDefault();
+        nextSlide();
+      } else if (e.key === 'ArrowLeft' || e.key === 'PageUp') {
+        e.preventDefault();
+        prevSlide();
+      } else if (e.key === 's' || e.key === 'S') {
+        toggleSpeakerNotes();
+      } else if (e.key === 'f' || e.key === 'F') {
+        toggleFullScreen();
+      }
+    });
+
+    updateDeck();
+  </script>
+</body>
+</html>

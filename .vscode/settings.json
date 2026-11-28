@@ -1,0 +1,9 @@
+{
+  // Ensures Cursor/VS Code can locate your Flutter SDK (fixes red file-tree errors from unresolved imports).
+  "dart.flutterSdkPath": "C:\\\\Users\\\\Sufiyan\\\\Downloads\\\\flutter",
+  "dart.sdkPath": "C:\\\\Users\\\\Sufiyan\\\\Downloads\\\\flutter\\\\bin\\\\cache\\\\dart-sdk",
+  "dart.analyzeOpenFilesOnly": false,
+  "dart.previewFlutterUiGuides": true,
+  "dart.previewFlutterUiGuidesCustomTracking": true
+}
+
